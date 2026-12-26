@@ -230,7 +230,7 @@ html {
 }
 
 .site.show {
-  animation: siteIn 0.8s ease both;
+  animation: siteIn 0.8s ease ;
 }
 
 @keyframes siteIn {
@@ -523,46 +523,40 @@ html {
 
 .credit {
   position: fixed;
+  top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
   z-index: 90;
-  overflow: hidden;
-  padding: 0.55rem 0;
-  background: linear-gradient(30deg, #ce1212, #100f0f 30%);
-  background-size: 200% 100%;
-  color: #ffffff;
-  box-shadow: 0 -3px 14px rgba(255, 46, 147, 0.6);
-  animation: shine 4s linear infinite;
+  width: 7rem;
+  height: 7rem;
+  transform: translate(-300px, -300px);
+  font-family: cursive;
+  font-weight: bolder;
 }
 
 .credit a {
-  display: inline-block;
-  padding-left: 100%;
-  white-space: nowrap;
-  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #0815a4, #110000c7);
   color: #ffffff;
+  text-align: center;
   text-decoration: none;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  animation: marquee 12s linear infinite;
+  line-height: 1.25;
+  box-shadow: 0 0 18px rgba(255, 46, 147, 0.7);
+  animation: glow 2s ease-in-out infinite;
 }
 
-.credit a i {
-  margin-right: 0.35rem;
-  font-size: 1.15rem;
-  color: #01f526;
-}
+.credit i { font-size: 1.6rem; }
+.credit span { font-size: 0.62rem; font-weight: 700; }
+.credit small { font-size: 0.6rem; color: rgb(170, 185, 170); font-weight: bold;}
 
-.credit a:hover { animation-play-state: paused; }
-
-/* @keyframes shine {
-  from { background-position: 0 0; }
-  to { background-position: 200% 0; }
-} */
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
+@keyframes glow {
+  50% { box-shadow: 0 0 30px rgba(255, 138, 0, 0.95); }
 }
 
 .top-btn {

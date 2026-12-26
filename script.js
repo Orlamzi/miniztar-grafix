@@ -32,6 +32,7 @@ enterBtn.addEventListener("click", () => {
     site.classList.add("show");
     window.scrollTo(0, 0);
     startHeroTyping();
+    startCreditBall();
   }, 600);
 });
 
@@ -201,3 +202,54 @@ const welcomeNote = document.getElementById("welcomeNote");
 setTimeout(() => {
   typeText(welcomeNote, welcomeNote.textContent, 30);
 }, 600);
+
+
+
+
+
+const credit = document.getElementById("credit");
+let creditStarted = false;
+
+function pointOnEdge(edge, size) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const gap = 20;
+
+  if (edge === 0) return { x: Math.random() * (w - size), y: -size - gap };
+  if (edge === 1) return { x: w + gap, y: Math.random() * (h - size) };
+  if (edge === 2) return { x: Math.random() * (w - size), y: h + gap };
+  return { x: -size - gap, y: Math.random() * (h - size) };
+}
+
+function flyCredit() {
+  const size = credit.offsetWidth;
+  const startEdge = Math.floor(Math.random() * 4);
+  const endEdge = (startEdge + 1 + Math.floor(Math.random() * 3)) % 4;
+
+  const start = pointOnEdge(startEdge, size);
+  const end = pointOnEdge(endEdge, size);
+  const mid = {
+    x: Math.random() * (window.innerWidth - size),
+    y: Math.random() * (window.innerHeight - size)
+  };
+
+  const anim = credit.animate(
+    [
+      { transform: `translate(${start.x}px, ${start.y}px)` },
+      { transform: `translate(${mid.x}px, ${mid.y}px)` },
+      { transform: `translate(${end.x}px, ${end.y}px)` }
+    ],
+    { duration: 12000, easing: "ease-in-out" }
+  );
+
+  credit.onmouseenter = () => anim.pause();
+  credit.onmouseleave = () => anim.play();
+
+  anim.onfinish = () => setTimeout(flyCredit, 10000);
+}
+
+function startCreditBall() {
+  if (creditStarted) return;
+  creditStarted = true;
+  setTimeout(flyCredit, 10000);
+}
