@@ -192,3 +192,12 @@ lightbox.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeLightbox();
 });
+
+
+
+
+const welcomeNote = document.getElementById("welcomeNote");
+
+setTimeout(() => {
+  typeText(welcomeNote, welcomeNote.textContent, 30);
+}, 600);
